@@ -1,0 +1,38 @@
+# Start everything with:  docker compose up
+# Then open http://localhost:8080
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-anime_users}
+      POSTGRES_USER: ${DB_USER:-anime}
+      POSTGRES_PASSWORD: ${DB_PASS:-anime_dev_password}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: ${DB_NAME:-anime_users}
+      DB_USER: ${DB_USER:-anime}
+      DB_PASS: ${DB_PASS:-anime_dev_password}
+      APP_DEBUG: ${APP_DEBUG:-true}
+    ports:
+      - "${PORT:-8080}:80"
+
+volumes:
+  pgdata:
