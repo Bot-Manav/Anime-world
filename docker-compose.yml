@@ -30,7 +30,7 @@ services:
       DB_NAME: ${DB_NAME:-anime_users}
       DB_USER: ${DB_USER:-anime}
       DB_PASS: ${DB_PASS:-anime_dev_password}
-      APP_DEBUG: ${APP_DEBUG:-true}
+      APP_DEBUG: ${APP_DEBUG:-false}
     ports:
       - "${PORT:-8080}:80"
 

@@ -2,7 +2,8 @@
 require_once __DIR__ . '/config.php';
 
 if (session_status() === PHP_SESSION_NONE) {
-    session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+    session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => $isHttps]);
     session_start();
 }
 
@@ -22,7 +23,10 @@ function csrf_token(): string
 function csrf_ok(): bool
 {
     $t = $_POST['csrf'] ?? '';
-    return is_string($t) && isset($_SESSION['csrf']) && hash_equals($_SESSION['csrf'], $t);
+    if ($t === '' && isset($_SERVER['HTTP_X_CSRF_TOKEN'])) {
+        $t = $_SERVER['HTTP_X_CSRF_TOKEN'];
+    }
+    return is_string($t) && $t !== '' && isset($_SESSION['csrf']) && hash_equals($_SESSION['csrf'], $t);
 }
 
 function wants_json(): bool

@@ -14,10 +14,16 @@
   });
 
   function saveProgress(episode) {
+    const csrf = info.csrf || '';
     fetch('save_progress.php', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
-      body: `anime_name=${encodeURIComponent(info.title)}&episode_number=${encodeURIComponent(episode)}`,
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'X-Requested-With': 'fetch',
+        'X-CSRF-Token': csrf,
+        Accept: 'application/json',
+      },
+      body: `anime_name=${encodeURIComponent(info.title)}&episode_number=${encodeURIComponent(episode)}&csrf=${encodeURIComponent(csrf)}`,
     })
       .then(r => r.json())
       .then(d => { if (d.status !== 'success') World.error('Your progress could not be saved.'); })

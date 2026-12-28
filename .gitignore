@@ -1,1 +1,44 @@
+# Environment / secrets
 .env
+.env.*
+!.env.example
+
+# Dependencies
+vendor/
+node_modules/
+composer.phar
+
+# Logs
+*.log
+logs/
+
+# Local databases / dumps
+*.sql.gz
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+
+# Keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+*:Zone.Identifier
+
+# IDE / editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build / test / cache artifacts
+dist/
+build/
+.phpunit.result.cache

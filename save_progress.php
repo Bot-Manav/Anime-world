@@ -9,6 +9,9 @@ if (!logged_in()) {
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     json_out(['status' => 'error', 'message' => 'POST only'], 405);
 }
+if (!csrf_ok()) {
+    json_out(['status' => 'error', 'message' => 'This page expired. Reload it and try again.'], 419);
+}
 
 $title   = (string)($_POST['anime_name'] ?? '');
 $episode = (int)($_POST['episode_number'] ?? 0);

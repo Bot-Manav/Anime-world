@@ -72,5 +72,5 @@ page_start($anime['title'] . ' | Anime World', ['body' => 'is-watch']);
   <button type="button" class="btn ghost" id="player-close">Close</button>
 </div>
 
-<script>window.WATCH = { title: <?= json_encode($anime['title']) ?>, autoplay: <?= isset($_GET['episode']) ? 'true' : 'false' ?>, current: <?= (int)$current ?> };</script>
+<script>window.WATCH = { title: <?= json_encode($anime['title'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, autoplay: <?= isset($_GET['episode']) ? 'true' : 'false' ?>, current: <?= (int)$current ?>, csrf: <?= json_encode(csrf_token(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?> };</script>
 <?php page_end(['auth', 'watch']); ?>
